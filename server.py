@@ -330,7 +330,7 @@ def notify_clients(filename, filesize):
             except ValueError:
                 pass
             continue
-    chat_msg = f"[SERVER NOTICE] 📁 New file available: {filename} ({filesize} bytes)"
+    chat_msg = f"[SERVER NOTICE] New file available: {filename} ({filesize} bytes)"
     broadcast_chat_message(chat_msg)
 
 def file_server_thread():
@@ -363,7 +363,7 @@ def handle_screen_share_client(sock, addr):
                 
                 current_presenter = (client_id, username, sock)
                 sock.sendall(b"OK")
-                print(f"[SCREEN] 🎥 {username} started presenting")
+                print(f"[SCREEN] {username} started presenting")
                 
                 notify_msg = (1).to_bytes(4, 'big') + username.encode()
                 for viewer in screen_viewers[:]:
@@ -372,7 +372,7 @@ def handle_screen_share_client(sock, addr):
                     except:
                         screen_viewers.remove(viewer)
                 
-                broadcast_chat_message(f"🎥 {username} started screen sharing")
+                broadcast_chat_message(f"{username} started screen sharing")
             
             try:
                 while True:
@@ -399,7 +399,7 @@ def handle_screen_share_client(sock, addr):
             finally:
                 with presenter_lock:
                     if current_presenter and current_presenter[0] == client_id:
-                        print(f"[SCREEN] 🛑 {username} stopped presenting")
+                        print(f"[SCREEN] {username} stopped presenting")
                         current_presenter = None
                         latest_screen_frame = None
                         
@@ -409,12 +409,12 @@ def handle_screen_share_client(sock, addr):
                             except:
                                 screen_viewers.remove(viewer)
                         
-                        broadcast_chat_message(f"🛑 {username} stopped screen sharing")
+                        broadcast_chat_message(f"{username} stopped screen sharing")
         
         elif command.startswith("RECEIVE"):
             _, client_id = command.split(":")
             screen_viewers.append(sock)
-            print(f"[SCREEN] 👀 Viewer {client_id} connected (total viewers: {len(screen_viewers)})")
+            print(f"[SCREEN] Viewer {client_id} connected (total viewers: {len(screen_viewers)})")
             
             with presenter_lock:
                 if current_presenter:
@@ -433,7 +433,7 @@ def handle_screen_share_client(sock, addr):
             finally:
                 if sock in screen_viewers:
                     screen_viewers.remove(sock)
-                print(f"[SCREEN] 👋 Viewer {client_id} disconnected")
+                print(f"[SCREEN] Viewer {client_id} disconnected")
         
     except Exception as e:
         print(f"[SCREEN] Client error: {e}")
